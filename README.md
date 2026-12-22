@@ -1,0 +1,27 @@
+# Grade 4 International IQ & Olympiad QuizLab
+
+## Website deployment
+Upload `index.html` and `iq-bank.js` into the same folder on any static hosting (e.g. `public_html/quiz/` on Hostinger). Open the URL. Both files must stay together.
+
+## Features
+- Dashboard for 10, 20, 30, 50 and 60 mark multiple-choice tests, subject selection, timer and mixed difficulty.
+- Study Question Bank with free text search, subject / topic / difficulty filters, answers, explanations, bookmark and mastered status.
+- Original International IQ practice across 20+ topics (number and letter series, analogies, classification, odd one out, coding-decoding, directions, ordering, calendars, clocks, shape counting, mirrors, spatial reasoning, paper folding, logical deductions, sets, etc.).
+- Subject-based Math, English, General Knowledge, Science, Aptitude and Computer questions inspired by the topics in both submitted Class 4 educational booklets. Extended IQ questions are independently authored, not verified reproductions of every booklet picture.
+- Timed and untimed exams, grading, answer explanations, retry mistakes, custom question importer and editor.
+
+## Important limitations
+- The site is client-side and works online after uploading, but no server account or shared database is included. Scores, custom questions, bookmarks and mastered progress are stored in the student's browser (`localStorage`). Import/export custom questions with JSON.
+- This is a broad text-based Class 4 IQ practice bank, not complete visual transcription of every PDF page. Intricate mirror-image, paper-folding and embedded-figure puzzles need separate illustrated items for exact visual testing.
+- Questions are selected from the curated bank plus generated Math/Aptitude problems; questions do not automatically appear from an external AI service or sync between students.
+- Review the question content with an educator before using for a formal competition.
+
+## Adding new questions
+Open 'Question bank manager' on dashboard. Supply subject, question, four distinct answers and an explanation, or import a JSON array shaped like:
+
+```json
+[{"subject":"International IQ","question":"Which word is different: red, blue, yellow, circle?","correct":"circle","options":["circle","red","blue","yellow"],"difficulty":"easy","explanation":"Circle is a shape; the others are colours."}]
+```
+
+## Source basis
+Prepared from the 24-page Conquest Class 4 preparation booklet and 44-page Grade 4 worksheet booklet uploaded by the user; the original content includes math, English, GK, science, aptitude, computer and visual reasoning topics.
