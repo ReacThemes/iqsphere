@@ -9,6 +9,7 @@ Upload `index.html` and `iq-bank.js` into the same folder on any static hosting 
 - Original International IQ practice across 20+ topics (number and letter series, analogies, classification, odd one out, coding-decoding, directions, ordering, calendars, clocks, shape counting, mirrors, spatial reasoning, paper folding, logical deductions, sets, etc.).
 - Subject-based Math, English, General Knowledge, Science, Aptitude and Computer questions inspired by the topics in both submitted Class 4 educational booklets. Extended IQ questions are independently authored, not verified reproductions of every booklet picture.
 - Timed and untimed exams, grading, answer explanations, retry mistakes, custom question importer and editor.
+- Daily challenges with streaks, XP, levels and badges, plus hints, instant answer feedback and adaptive weak-area practice.
 
 ## Important limitations
 - The site is client-side and works online after uploading, but no server account or shared database is included. Scores, custom questions, bookmarks and mastered progress are stored in the student's browser (`localStorage`). Import/export custom questions with JSON.
@@ -22,6 +23,15 @@ Open 'Question bank manager' on dashboard. Supply subject, question, four distin
 ```json
 [{"subject":"International IQ","question":"Which word is different: red, blue, yellow, circle?","correct":"circle","options":["circle","red","blue","yellow"],"difficulty":"easy","explanation":"Circle is a shape; the others are colours."}]
 ```
+
+The built-in question bank is split between the inline subject bank, `iq-bank.js` and the additional reviewed pack in `iq-extra.js`. New questions can include `topic` and `hint` fields; the app validates four distinct options and stores user-added questions in the browser.
+
+## Interactive learning features
+
+- **Daily challenge** gives a deterministic 10-question set for the current day. Completing it awards bonus XP and advances the local streak.
+- **Practice my weak areas** prioritises questions saved from incorrect answers.
+- **Hints and instant feedback** appear while answering an exam question without revealing every answer in advance.
+- **XP, levels and badges** are saved in the browser alongside exam history, bookmarks and mastered questions.
 
 ## Source basis
 Prepared from the 24-page Conquest Class 4 preparation booklet and 44-page Grade 4 worksheet booklet uploaded by the user; the original content includes math, English, GK, science, aptitude, computer and visual reasoning topics.
