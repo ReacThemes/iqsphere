@@ -24,7 +24,9 @@ Open 'Question bank manager' on dashboard. Supply subject, question, four distin
 [{"subject":"International IQ","question":"Which word is different: red, blue, yellow, circle?","correct":"circle","options":["circle","red","blue","yellow"],"difficulty":"easy","explanation":"Circle is a shape; the others are colours."}]
 ```
 
-The built-in question bank is split between the inline subject bank, `iq-bank.js` and the additional reviewed pack in `iq-extra.js`. New questions can include `topic` and `hint` fields; the app validates four distinct options and stores user-added questions in the browser.
+The built-in question bank is split between the inline subject bank, `iq-bank.js`, the additional reviewed pack in `iq-extra.js`, and the Olympiad topic pack in `iq-olympiad-pack.js`. New questions can include `topic` and `hint` fields; the app validates four distinct options and stores user-added questions in the browser.
+
+For the supplied Bangladesh IQ Olympiad topic list, use **Math** for place value, number words, Roman numerals, factors, fractions, arithmetic, combinations with numbers, clock and calendar calculations, measurement, graphs, area, perimeter and solids. Use **International IQ** for alphabet tests, analogies, classification, ranking, coding-decoding, logical sequences, puzzles, directions, figure series and matrices, hidden or embedded figures, mirror and water images, paper folding, symbol matching and Venn diagrams. **General Knowledge** should remain for factual questions about countries, culture, nature, sports and everyday facts; the supplied sample pages are reasoning and mathematics papers rather than GK.
 
 ## Interactive learning features
 

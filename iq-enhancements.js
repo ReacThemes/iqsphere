@@ -18,7 +18,7 @@
 
   // Include the extra pack everywhere the original app reads its question bank.
   const originalBankAll = bankAll;
-  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...custom.filter(valid)];
+  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...(window.IQ_OLYMPIAD || []), ...custom.filter(valid)];
 
   const addBadge = (name) => {
     if (!progress.badges.includes(name)) progress.badges.push(name);
@@ -55,6 +55,10 @@
       <div class="enhance-stats"><div><b id="enhanceXp">0 XP</b><small>Experience</small></div><div><b id="enhanceStreak">0 days</b><small>Daily streak</small></div><div><b id="enhanceBadge">Keep practising to unlock badges</b><small>Badges</small></div></div>
       <div class="enhance-actions"><button class="primary" id="dailyChallenge">Start today’s challenge →</button><button class="secondary" id="adaptivePractice">Practice my weak areas</button></div>`;
     hero.after(panel);
+    const guide = document.createElement('details');
+    guide.className = 'topic-guide';
+    guide.innerHTML = '<summary>Olympiad topic guide</summary><p><strong>Math:</strong> place value, number words, Roman numerals, factors, fractions, arithmetic, combinations with numbers, clocks, calendars, measurement, graphs, area, perimeter and solids.</p><p><strong>International IQ:</strong> alphabet, analogy, classification, ranking, coding, sequences, puzzles, directions, figure series and matrices, hidden figures, mirror and water images, paper folding, symbols and Venn diagrams.</p><p><strong>General Knowledge:</strong> factual questions about countries, culture, nature, sports and everyday life.</p>';
+    panel.after(guide);
     $('dailyChallenge').onclick = startDaily;
     $('adaptivePractice').onclick = startAdaptive;
   };
@@ -149,6 +153,7 @@
     .enhance-panel{margin:18px 0;background:linear-gradient(120deg,#172550,#5144a8);color:#fff;border-radius:20px;padding:22px 25px;box-shadow:0 10px 30px #24315b18}
     .enhance-heading{display:flex;justify-content:space-between;align-items:center;gap:14px}.enhance-heading h2{margin:6px 0 0;font-size:22px}.enhance-heading .eyebrow{color:#d7d2ff}.enhance-badge{background:#ffffff22;border:1px solid #ffffff45;border-radius:30px;padding:9px 14px;font-weight:800;white-space:nowrap}
     .enhance-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.enhance-stats div{background:#ffffff12;border:1px solid #ffffff20;border-radius:12px;padding:12px}.enhance-stats b{display:block;font-size:18px}.enhance-stats small{color:#d8dcff}.enhance-actions{display:flex;gap:9px;flex-wrap:wrap}.enhance-actions .secondary{background:#fff;color:#4c429b;border:0}.smart-feedback{margin-top:15px;padding:13px;border-radius:12px;background:#f6f7fc}.hint-button{font-size:13px}.hint-text{margin:10px 0 0;color:#62718a;font-size:13px;line-height:1.5}.answer-feedback{margin-top:10px;padding:10px;border-radius:9px;font-weight:800;font-size:13px}.answer-feedback.good{background:#eaf8f0;color:#16744e}.answer-feedback.bad{background:#fff0f0;color:#b53d3d}
+    .topic-guide{margin:12px 0 18px;background:#fff;border:1px solid #e3e9f3;border-radius:14px;padding:14px 17px;color:#576984}.topic-guide summary{cursor:pointer;font-weight:850;color:#4b3db3}.topic-guide p{font-size:13px;line-height:1.55;margin:10px 0 0}.topic-guide strong{color:#423493}
     @media(max-width:520px){.enhance-stats{grid-template-columns:1fr}.enhance-heading{align-items:flex-start;flex-direction:column}.enhance-badge{white-space:normal}}
   `;
   document.head.append(style);
