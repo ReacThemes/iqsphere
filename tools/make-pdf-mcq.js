@@ -1,4 +1,4 @@
-// Converts the PDF practice activities into four-option multiple-choice questions for the main bank.
+// Converts the PDF-based activities in tools/pdf-source/ into four-option multiple-choice questions for the main bank.
 // Usage: node tools/make-pdf-mcq.js   (writes pdf-mcq-data.js in the project root)
 // Deterministic: the same inputs always produce the same output.
 const fs = require('fs');
@@ -7,7 +7,7 @@ const root = path.join(__dirname, '..');
 
 for (const f of ['pdf-practice-data.js', 'pdf-advanced-data.js', 'pdf-booklet-data.js']) {
   global.window = global.window || {};
-  require(path.join(root, f));
+  require(path.join(root, 'tools', 'pdf-source', f));
 }
 const sources = [...window.PDF_PRACTICE, ...window.PDF_ADVANCED, ...window.PDF_BOOKLET];
 
