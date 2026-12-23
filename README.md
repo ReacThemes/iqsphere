@@ -1,7 +1,9 @@
 # Grade 4 International IQ & Olympiad QuizLab
 
 ## Website deployment
-Upload `index.html` and `iq-bank.js` into the same folder on any static hosting (e.g. `public_html/quiz/` on Hostinger). Open the URL. Both files must stay together.
+Upload `index.html`, `iq-bank.js`, `iq-extra.js`, `iq-olympiad-pack.js`, `iq-study-pack.js` and `iq-enhancements.js` into the same folder on static hosting (e.g. `public_html/quiz/` on Hostinger). Open the URL. Keep all six files together.
+
+The advanced study pack adds 18 original questions inspired by the Class 4 Conquest booklet, with hints and explanations. It includes multi-step problems, error correction, matching and practical scenarios adapted to the app's multiple-choice format. Find them under their subject and topic in Study Question Bank, using the Challenging difficulty filter.
 
 ## Features
 - Dashboard for 10, 20, 30, 50 and 60 mark multiple-choice tests, subject selection, timer and mixed difficulty.

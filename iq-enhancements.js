@@ -18,7 +18,7 @@
 
   // Include the extra pack everywhere the original app reads its question bank.
   const originalBankAll = bankAll;
-  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...(window.IQ_OLYMPIAD || []), ...custom.filter(valid)];
+  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...(window.IQ_OLYMPIAD || []), ...(window.IQ_STUDY || []), ...custom.filter(valid)];
 
   const addBadge = (name) => {
     if (!progress.badges.includes(name)) progress.badges.push(name);
@@ -158,5 +158,6 @@
   `;
   document.head.append(style);
   makeProgressPanel();
+  updateStudyTopics();
   updateDashboard();
 })();
