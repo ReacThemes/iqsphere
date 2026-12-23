@@ -5,7 +5,7 @@ Upload `index.html` and all root-level `.js` files into the same folder on stati
 
 ## PDF Practice
 
-Open **PDF Practice** in the navigation for 240 activities in total. There are 120 standard activities and 120 advanced activities, with 20 of each for Math, English, General Knowledge, Science, Aptitude and Computer. The advanced activities cover every section of the Conquest Class 4 booklet, with multi-step problems and harder versions of the same topics. These are original exercises inspired by the booklet, with PDF page references. They are separate from the existing 528-question multiple-choice bank.
+Open **PDF Practice** in the navigation for 300 activities in total. There are 120 standard activities (20 per subject) and 180 advanced activities (30 per subject) for Math, English, General Knowledge, Science, Aptitude and Computer. The advanced activities cover every section of the Conquest Class 4 booklet, with multi-step problems and harder versions of the same topics. These are original exercises inspired by the booklet, with PDF page references. They are separate from the existing 528-question multiple-choice bank.
 
 Filter by subject and format. Formats include typed answers, multiple choice, true/false, matching, ordering, visual questions with diagrams, two-word crosswords and word searches. Use arrow buttons to reorder items. In a word search, select the first and last letter of a word. Complete the activity and select **Check answer** for the explanation. **Try this activity again** clears that activity's result. Progress is saved in this browser; it does not sync across devices or contribute to the original quiz XP totals. Reset booklet progress affects only PDF Practice.
 
