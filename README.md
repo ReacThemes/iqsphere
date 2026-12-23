@@ -1,7 +1,15 @@
 # Grade 4 International IQ & Olympiad QuizLab
 
 ## Website deployment
-Upload `index.html`, `iq-bank.js`, `iq-extra.js`, `iq-olympiad-pack.js`, `iq-study-pack.js` and `iq-enhancements.js` into the same folder on static hosting (e.g. `public_html/quiz/` on Hostinger). Open the URL. Keep all six files together.
+Upload `index.html` and all root-level `.js` files into the same folder on static hosting (e.g. `public_html/quiz/` on Hostinger). Open the URL. Keep these files together, including `pdf-practice-data.js` and `pdf-practice.js`.
+
+## PDF Practice
+
+Open **PDF Practice** in the navigation for 120 additional activities: 20 each for Math, English, General Knowledge, Science, Aptitude and Computer. These are original exercises inspired by the Conquest Class 4 booklet, with PDF page references. They are separate from the existing 528-question multiple-choice bank.
+
+Filter by subject and format. Formats include typed answers, true/false, matching, ordering, visual questions with diagrams, two-word crosswords and word searches. Use arrow buttons to reorder items. In a word search, select the first and last letter of a word. Complete the activity and select **Check answer** for the explanation. **Try this activity again** clears that activity's result. Progress is saved in this browser; it does not sync across devices or contribute to the original quiz XP totals. Reset booklet progress affects only PDF Practice.
+
+The exercises follow the booklet's topics rather than reproducing every scanned question or its answer key. Missing source illustrations are replaced by newly drawn diagrams where used. Historical software UI details and questionable printed answers are not copied.
 
 The advanced study pack adds 18 original questions inspired by the Class 4 Conquest booklet, with hints and explanations. It includes multi-step problems, error correction, matching and practical scenarios adapted to the app's multiple-choice format. Find them under their subject and topic in Study Question Bank, using the Challenging difficulty filter.
 
