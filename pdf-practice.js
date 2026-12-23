@@ -1,6 +1,6 @@
 (() => {
-  const data = window.PDF_PRACTICE;
-  const types = {fill:'Fill in the blank',truefalse:'True / false',match:'Matching',order:'Ordering',visual:'Visual question',crossword:'Crossword',wordsearch:'Word search'};
+  const data = [...(window.PDF_PRACTICE||[]), ...(window.PDF_ADVANCED||[]), ...(window.PDF_BOOKLET||[])];
+  const types = {fill:'Fill in the blank',choice:'Multiple choice',truefalse:'True / false',match:'Matching',order:'Ordering',visual:'Visual question',crossword:'Crossword',wordsearch:'Word search'};
   const el = (tag, text, cls) => { const n=document.createElement(tag); if(text!==undefined)n.textContent=text; if(cls)n.className=cls; return n; };
   const button = (text, action) => {const b=el('button',text,'secondary');b.type='button';b.onclick=action;return b;};
   const normalize = s => String(s).trim().toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ');
@@ -20,7 +20,7 @@
   });nav.id='navPdf';nav.classList.add('navbtn');document.querySelector('.mainnav').append(nav);
   const originalShow=show;
   show=function(page){originalShow(page);section.classList.toggle('hidden',page!=='pdfPractice');nav.classList.toggle('active',page==='pdfPractice');};
-  section.append(el('h1','Booklet challenge lab'),el('p','120 original activities inspired by the six subjects in your Class 4 booklet. Choose a subject and question format.','sub'));
+  section.append(el('h1','Booklet challenge lab'),el('p',`${data.length} original activities inspired by the six subjects in your Class 4 booklet, including advanced practice. Choose a subject and question format.`,'sub'));
   const filters=el('div',undefined,'two'); section.append(filters);
   const select=(name,values)=>{const label=el('label',name,'study-field');const s=el('select',undefined,'control');s.append(new Option('All '+name.toLowerCase(),'all'));values.forEach(([key,value])=>s.append(new Option(value,key)));label.append(s);filters.append(label);return s;};
   const subject=select('Subjects',[...new Set(data.map(q=>q.subject))].map(s=>[s,s]));subject.id='pdfSubject';
@@ -42,7 +42,8 @@
       diagonal:'<path d="M70 20 H210 V160 H70 Z M70 160 L210 20" fill="none" stroke="#26365a" stroke-width="4"/>',
       arrow:'<path d="M35 90 H170 M130 50 L170 90 L130 130" fill="none" stroke="#26365a" stroke-width="7"/><path d="M220 15 V160" stroke="#777" stroke-width="4" stroke-dasharray="6 4"/><text x="190" y="177">Mirror</text>'
     };
-    // Only fixed, locally authored geometry is inserted as SVG markup.
+    // Only fixed, locally authored geometry is inserted as SVG markup. Unknown kinds show the written prompt only.
+    if(!drawings[kind])return null;
     frame.innerHTML='<svg viewBox="0 0 300 190" role="img" aria-label="'+({bars:'Bar chart: A 2 books, B 4 books, C 6 books',clock:'Clock with minute hand at 6, hour hand halfway between 3 and 4',diagonal:'Square with a single diagonal from bottom left to top right',arrow:'Right-pointing arrow with a vertical mirror to its right'}[kind])+'">'+drawings[kind]+'</svg>';
     return frame;
   }
@@ -56,12 +57,15 @@
     let draft=drafts.get(q.id);
     if(!draft){draft=record?.draft || {text:'',parts:[],order:shuffle(q.items||[]),found:[],cells:{}};drafts.set(q.id,draft);}
     card.append(el('p',`${q.subject} • ${q.topic} • ${types[q.type]}`,'eyebrow'),el('h2',q.prompt));
-    if(q.visual)card.append(visual(q.visual));
+    if(q.visual&&visual(q.visual))card.append(visual(q.visual));
     const controls=el('fieldset');controls.disabled=!!record?.checked;controls.append(el('legend','Your answer'));card.append(controls);
     let readAnswer;
     if(q.type==='fill'||q.type==='visual'){
       const input=el('input',undefined,'control');input.id='pdfAnswer';input.setAttribute('aria-label','Your answer');input.autocomplete='off';input.value=draft.text;input.oninput=()=>{draft.text=input.value;};controls.append(input);
       readAnswer=()=>({complete:!!draft.text.trim(),correct:[q.answer,...q.aliases||[]].some(a=>normalize(a)===normalize(draft.text)),text:draft.text});
+    } else if(q.type==='choice'){
+      q.options.forEach(option=>{const label=el('label',option,'pdf-radio');const radio=el('input');radio.type='radio';radio.name='pdfChoice';radio.value=option;radio.checked=draft.text===option;radio.onchange=()=>{draft.text=option;};label.prepend(radio);controls.append(label);});
+      readAnswer=()=>({complete:!!draft.text,correct:draft.text===q.answer,text:draft.text});
     } else if(q.type==='truefalse'){
       ['True','False'].forEach(value=>{const label=el('label',value,'pdf-radio');const radio=el('input');radio.type='radio';radio.name='pdfBoolean';radio.value=value;radio.checked=draft.text===value;radio.onchange=()=>{draft.text=value;};label.prepend(radio);controls.append(label);});
       readAnswer=()=>({complete:!!draft.text,correct:draft.text===q.answer,text:draft.text});
