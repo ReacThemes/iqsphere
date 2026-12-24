@@ -18,7 +18,7 @@
 
   // Include the extra pack everywhere the original app reads its question bank.
   const originalBankAll = bankAll;
-  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...(window.IQ_OLYMPIAD || []), ...(window.IQ_STUDY || []), ...(window.IQ_PDF || []), ...(window.IQ_GRADE45 || []), ...custom.filter(valid)];
+  bankAll = () => [...BANK, ...(window.IQ_BANK || []), ...(window.IQ_EXTRA || []), ...(window.IQ_OLYMPIAD || []), ...(window.IQ_STUDY || []), ...(window.IQ_PDF || []), ...(window.IQ_GRADE45 || []), ...(window.IQ_FIGURES || []), ...custom.filter(valid)];
 
   const addBadge = (name) => {
     if (!progress.badges.includes(name)) progress.badges.push(name);
